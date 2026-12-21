@@ -11,6 +11,28 @@
 - **ダウンロード**：[Releases](https://github.com/MasahiroKitano/EuroOCR/releases) のページから、最新版の zip をダウンロードしてください。
 - **質問・不具合の報告**：[Issues](https://github.com/MasahiroKitano/EuroOCR/issues) へどうぞ（日本語でも英語でもかまいません）。
 
+> [!WARNING]
+> **2026年12月上旬より前にインストールした方へ：OCRmyPDF を更新してください**
+>
+> このツールが使っている OCRmyPDF の 17.15.0 より前の版には、ページの一部が失われることがある不具合があります。縦か横の片方だけがトリミングされた PDF で、ページを作り直したときや、傾き補正をかけたときに起こります。文字がページの端で切れたり、ページの中身が片側に寄ったりします。OCRmyPDF 17.15.0 で修正されました。
+>
+> **更新の方法**：ターミナルで次の行を実行します。
+>
+> ```
+> ~/EuroOCR/venv/bin/python3 -m pip install --upgrade ocrmypdf
+> ~/EuroOCR/venv/bin/python3 -m ocrmypdf --version
+> ```
+>
+> 最後に表示される版が 17.15.0 以降なら完了です。
+>
+> **処理済みの PDF がある場合**
+>
+> - 行の端まで文字があるか、何ページか開いて確かめてください。
+> - 欠けていたら、更新後に**元の PDF から**処理し直してください。欠けた PDF をもう一度処理しても、文字は戻りません。
+> - 同じ名前の結果があると処理されないので、先に欠けた「名前_OCR.pdf」を別の場所へ移すか、名前を変えてください。
+> - 処理後の PDF に加えた付箋やハイライトは、処理し直した PDF には引き継がれません。欠けた PDF も消さずに残しておいてください。
+> - 処理結果を確かめるまで、元の PDF は削除しないでください。
+
 ### 4つのアプリ
 
 | アプリ | 役割 |
@@ -192,6 +214,28 @@ Mac apps that turn scanned European-language books (including Ancient Greek and 
 
 - **Download**: get the zip of the latest version from the [Releases](https://github.com/MasahiroKitano/EuroOCR/releases) page.
 - **Questions and bug reports**: please use [Issues](https://github.com/MasahiroKitano/EuroOCR/issues) (Japanese or English).
+
+> [!WARNING]
+> **If you installed this before early December 2026, please update OCRmyPDF**
+>
+> OCRmyPDF, which this tool uses, had a bug in versions earlier than 17.15.0 that could lose part of a page. It affects PDFs that are cropped in only one dimension (width or height), when their pages are rebuilt or deskewed. Text may be cut off at the edge of the page, or the page content may be shifted to one side. The bug was fixed in OCRmyPDF 17.15.0.
+>
+> **How to update**: run the following in Terminal.
+>
+> ```
+> ~/EuroOCR/venv/bin/python3 -m pip install --upgrade ocrmypdf
+> ~/EuroOCR/venv/bin/python3 -m ocrmypdf --version
+> ```
+>
+> You are done if the version shown at the end is 17.15.0 or later.
+>
+> **If you have already processed PDFs**
+>
+> - Open a few pages and check that the lines are complete to the edge.
+> - If text is missing, update first and then process the **original PDF** again. Processing the damaged PDF again does not bring the text back.
+> - A PDF is skipped if its result already exists, so first move or rename the damaged "NAME_OCR.pdf".
+> - Notes and highlights you added to the processed PDF are not carried over when you process the original again, so keep the damaged PDF too.
+> - Do not delete your original PDFs until you have checked the results.
 
 ### The four apps
 
