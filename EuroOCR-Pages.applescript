@@ -48,7 +48,7 @@ on processItems(theItems)
 	set pageCount to do shell script pyPath & " -c " & quoted form of "import sys, pikepdf; print(len(pikepdf.open(sys.argv[1]).pages))" & " " & quoted form of target
 	set fname to do shell script "basename " & quoted form of target
 
-	set helpText to L(fname & "（全 " & pageCount & " ページ）" & return & return & "「ページ: 言語」を ; で区切って入力してください。" & return & "言語: eng 英 / deu 独 / fra 仏 / ita 伊 / spa 西 / lat ラテン / grc ギリシャ（+でつなぐ）" & return & return & "例: 1-40: deu; 41-85: fra+grc; 86-120: eng+lat", fname & " (" & pageCount & " pages)" & return & return & "Enter “pages: languages”, separated by ;" & return & "Languages: eng / deu / fra / ita / spa / lat / grc (join with +)" & return & return & "Example: 1-40: deu; 41-85: fra+grc; 86-120: eng+lat")
+	set helpText to L(fname & "（全 " & pageCount & " ページ）" & return & return & "「ページ: 言語」を ; で区切って入力してください。" & return & "言語: eng 英 / deu 独 / fra 仏 / ita 伊 / spa 西 / lat ラテン / rus ロシア / grc ギリシャ（+でつなぐ）" & return & return & "例: 1-40: deu; 41-85: fra+grc; 86-120: eng+lat", fname & " (" & pageCount & " pages)" & return & return & "Enter “pages: languages”, separated by ;" & return & "Languages: eng / deu / fra / ita / spa / lat / rus / grc (join with +)" & return & return & "Example: 1-40: deu; 41-85: fra+grc; 86-120: eng+lat")
 	set r to display dialog helpText default answer "" buttons {L("キャンセル", "Cancel"), L("読み直す", "Re-OCR")} default button 2 cancel button 1 with title "EuroOCR-Pages"
 	set spec to text returned of r
 	if spec is "" then return

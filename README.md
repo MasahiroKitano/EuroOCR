@@ -42,7 +42,7 @@
 | **EuroOCR-Pages** | PDFを1冊ドロップし、指定したページを指定した言語で読み直す（多言語の論集用）。「名前_reOCR.pdf」を保存する |
 | **EuroOCR-Resplit** | 見開きの分割がずれて文字が切れたページを直す。「名前_OCR.pdf」をドロップすると窓が開き、元の見開きの画像の上で切る位置をクリックして、その2ページだけを切り直して読み直す（上書き保存） |
 
-対応言語：英語（eng）、ドイツ語（deu）、フランス語（fra）、イタリア語（ita）、スペイン語（spa）、ラテン語（lat）、古典ギリシャ語（grc）
+対応言語：英語（eng）、ドイツ語（deu）、フランス語（fra）、イタリア語（ita）、スペイン語（spa）、ラテン語（lat）、ロシア語（rus、1.1.0 から・試験的）、古典ギリシャ語（grc）
 
 ### この道具について
 
@@ -50,7 +50,7 @@ EuroOCR は、新しい OCR エンジンではありません。文字の読み�
 
 - 見開きのスキャンを左右のページに分割する
 - 白黒スキャンの細かいゴミを消し、傾きを補正する
-- 英語・ドイツ語・フランス語・イタリア語・スペイン語に、ラテン語や古典ギリシャ語（多音調表記）が混じる本の言語を判定する
+- 英語・ドイツ語・フランス語・イタリア語・スペイン語に、ラテン語や古典ギリシャ語（多音調表記）が混じる本の言語を判定する（ロシア語の本も見分ける）
 - 多言語の論集を、ページごとに別の言語で読み直す
 - 分割の位置がずれたページを、後から手で切り直す
 - 付箋・ハイライトを保ち、元のファイルを書き換えない
@@ -67,14 +67,14 @@ EuroOCR は、新しい OCR エンジンではありません。文字の読み�
 
 #### 1. 「ダウンロード品」の印を外す
 
-Safari でダウンロードすると、zip が自動で展開され、展開済みのフォルダ（EuroOCR-1.0.1 など）がダウンロードフォルダにできます。そのとき zip そのものはゴミ箱に移されますが、問題はありません（Safari の「設定」→「一般」→「ダウンロード後、"安全な"ファイルを開く」による動きです）。
+Safari でダウンロードすると、zip が自動で展開され、展開済みのフォルダ（EuroOCR-1.1.0 など）がダウンロードフォルダにできます。そのとき zip そのものはゴミ箱に移されますが、問題はありません（Safari の「設定」→「一般」→「ダウンロード後、"安全な"ファイルを開く」による動きです）。
 
 
 インターネットから入手したアプリは、そのままでは開けません（Apple の署名がないため）。最初に一度だけ、次のどちらかを行ってください。
 
 **方法A（おすすめ）：ターミナルで一度に**
 
-「アプリケーション」→「ユーティリティ」→「ターミナル」を開き、次の一行を打ちます（最後に半角スペースを入れる）。続けて、zip を展開してできたフォルダ（EuroOCR-1.0.1 など）をターミナルのウインドウにドラッグし、Return を押します。
+「アプリケーション」→「ユーティリティ」→「ターミナル」を開き、次の一行を打ちます（最後に半角スペースを入れる）。続けて、zip を展開してできたフォルダ（EuroOCR-1.1.0 など）をターミナルのウインドウにドラッグし、Return を押します。
 
 ```
 xattr -dr com.apple.quarantine 
@@ -171,12 +171,14 @@ Tesseract、OCRmyPDF、Ghostscript、pikepdf、OpenCV、Homebrew（EuroOCR-Setup
 - 文字の読み取りの精度は、Tesseract の精度で決まります。古典ギリシャ語、特に小さな活字・気息記号・アクセント・下書きのイオタには誤認識が残ります。本文をそのまま引用に使うときは、必ず原本で確かめてください。
 - 画質の悪いスキャン（解像度が200dpi未満、強い傾き、ゆがみ）では、精度が大きく落ちます。300dpi 前後の白黒またはグレーのスキャンを想定しています。
 - 言語の自動判定は、数ページの試し読みにもとづく推定です。外れることがあるので、判定に自信がないときは確認画面が出ます。
+- ロシア語は試験的な対応です（確かめたのは一冊の本です）。ロシア語の本は、ロシア語（rus）だけで読むのがいちばん正確です。英語などを一緒に選ぶと、キリル文字の単語が欧文字に化けることがあります。ギリシャ語の引用がある本だけ、ギリシャ語（grc）を加えてください。
 - 見開きの分割は、ページの中央で切ります。スキャンのときに本の中心がずれていると、文字が切れることがあります。その場合は EuroOCR-Resplit で直せます。
 - 個人が作った道具を、無保証で公開しています。質問や不具合の報告は [Issues](https://github.com/MasahiroKitano/EuroOCR/issues) で受け付けますが、対応できるとは限りません。
 - macOS や Homebrew の更新によって、将来動かなくなる可能性があります。
 
 ### 変更履歴
 
+- **1.1.0**：ロシア語（rus）に対応した（試験的）。EuroOCR はロシア語の本を見分け、キリル文字をギリシャ文字と取り違えないようにした。EuroOCR-Pages でも rus を指定できる。以前の版を使っている方は、この版の EuroOCR-Setup をもう一度実行してください（新しいスクリプトとロシア語の認識データが入ります）。
 - **1.0.1**：EuroOCR-Resplit で、複数の見開きの切り直しを予定としてためておき、最後にまとめて実行できるようにした。← → キーで見開きを移り、移るときに切れ目を自動で予定に入れ、delete キーで取り消せるようにした。回転指定のあるページ（コピー機のスキャンなど）も見開きとして分割するようにした。表紙など一部のページにだけ文字がある本を「電子版」と見誤らないようにした。コピー機・スキャナーの OCR の文字が画像の下に敷かれたスキャンを作り直すようにした。
 - **1.0.0**：最初の公開版。
 
@@ -246,7 +248,7 @@ Mac apps that turn scanned European-language books (including Ancient Greek and 
 | **EuroOCR-Pages** | Drop one PDF to re-OCR chosen pages with chosen languages (for multilingual collections). Saves “name_reOCR.pdf” |
 | **EuroOCR-Resplit** | Fixes split pages that cut through text. Drop a “name_OCR.pdf” to open a window, click the new cut on an image of the original spread, and re-cut and re-OCR just those two pages (overwrites the file) |
 
-Languages: English (eng), German (deu), French (fra), Italian (ita), Spanish (spa), Latin (lat), Ancient Greek (grc)
+Languages: English (eng), German (deu), French (fra), Italian (ita), Spanish (spa), Latin (lat), Russian (rus, since 1.1.0, experimental), Ancient Greek (grc)
 
 ### About this tool
 
@@ -254,7 +256,7 @@ EuroOCR is not a new OCR engine. Text recognition is done by the widely used ope
 
 - splitting two-page spread scans into single pages
 - removing specks from black-and-white scans and straightening skewed pages
-- detecting the languages of books that mix English, German, French, Italian or Spanish with Latin or polytonic Ancient Greek
+- detecting the languages of books that mix English, German, French, Italian or Spanish with Latin or polytonic Ancient Greek (Russian books are recognized too)
 - re-reading multilingual collections page range by page range in different languages
 - re-cutting pages whose split went wrong, by hand, afterwards
 - keeping notes and highlights, and never modifying the original file
@@ -271,14 +273,14 @@ All of this happens by dropping a PDF onto an app.
 
 #### 1. Remove the download quarantine
 
-When downloaded with Safari, the zip is unzipped automatically and the unzipped folder (EuroOCR-1.0.1 or similar) appears in your Downloads folder, while the zip itself is moved to the Trash. This is normal (Safari → Settings → General → “Open ‘safe’ files after downloading”).
+When downloaded with Safari, the zip is unzipped automatically and the unzipped folder (EuroOCR-1.1.0 or similar) appears in your Downloads folder, while the zip itself is moved to the Trash. This is normal (Safari → Settings → General → “Open ‘safe’ files after downloading”).
 
 
 Apps downloaded from the internet won’t open as-is (they are not signed by Apple). Do one of the following once.
 
 **Option A (recommended): all at once in Terminal**
 
-Open Applications → Utilities → Terminal and type the line below (with a trailing space). Then drag the folder you got by unzipping (EuroOCR-1.0.1 or similar) into the Terminal window and press Return.
+Open Applications → Utilities → Terminal and type the line below (with a trailing space). Then drag the folder you got by unzipping (EuroOCR-1.1.0 or similar) into the Terminal window and press Return.
 
 ```
 xattr -dr com.apple.quarantine 
@@ -375,12 +377,14 @@ Tesseract, OCRmyPDF, Ghostscript, pikepdf, OpenCV, Homebrew (installed on your M
 - Recognition accuracy is that of Tesseract. Errors remain in Ancient Greek, especially with small type, breathings, accents and iota subscript. Always check the original before quoting the recognized text.
 - Accuracy drops sharply for poor scans (below about 200 dpi, strong skew, warping). Scans of about 300 dpi, black-and-white or grayscale, are assumed.
 - Language detection is an estimate from a few sample pages and can be wrong; a dialog appears when it is unsure.
+- Russian support is experimental (tested on one book). Russian books are read most accurately with Russian (rus) alone; adding English and others can turn Cyrillic words into Latin letters. Add Ancient Greek (grc) only if the book quotes Greek.
 - Spreads are split at the middle of the page. If the book was off-center when scanned, text may be cut; EuroOCR-Resplit can fix such pages.
 - This is a personal tool published without warranty. Questions and bug reports are welcome on [Issues](https://github.com/MasahiroKitano/EuroOCR/issues), but may not always be answered.
 - Future macOS or Homebrew updates may stop it from working.
 
 ### Changes
 
+- **1.1.0**: Added Russian (rus), experimental. EuroOCR recognizes Russian books and no longer mistakes Cyrillic letters for Greek; EuroOCR-Pages accepts rus. If you use an earlier version, run this version's EuroOCR-Setup again (it installs the new scripts and the Russian language data).
 - **1.0.1**: EuroOCR-Resplit can now collect several re-splits as a plan and carry them out together at the end; ← → move between spreads and add the drawn cut to the plan automatically, and delete cancels it. Pages with a rotation setting (e.g. copier scans) are now split as spreads. Books with text on only a few pages (such as the cover) are no longer mistaken for born-digital PDFs. Scans with copier/scanner OCR text placed under the image are now rebuilt.
 - **1.0.0**: First public release.
 
