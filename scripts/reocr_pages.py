@@ -10,9 +10,9 @@ EuroOCR ③ 指定ページを指定した言語で読み直す（多言語の�
 
   指定の書き方 / spec format:
     「ページ: 言語」を ; か改行で区切る。ページは 5 / 5-12 / 5-12,20 のように書く。
-    言語は eng deu fra ita spa lat grc を + でつなぐ。
+    言語は eng deu fra ita spa lat rus grc を + でつなぐ。
     "pages: languages" separated by ; or newlines. Pages like 5 / 5-12 / 5-12,20.
-    Languages: eng deu fra ita spa lat grc joined with +.
+    Languages: eng deu fra ita spa lat rus grc joined with +.
 
   画像には触れず、指定したページの文字の層だけを入れ替える。付箋などはそのまま残る。
   保存先: 同じフォルダに「元の名前_reOCR.pdf」（元のファイルは書き換えない）。

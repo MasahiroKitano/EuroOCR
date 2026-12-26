@@ -26,7 +26,7 @@ BEST_DIR = HOME_DIR / "tessdata_best"     # 本番のOCRに使う精度優先の
 FAST_DIR = HOME_DIR / "tessdata_fast"     # 言語判定の試し読みに使う速いデータ
 LOG_DIR = HOME_DIR / "logs"
 
-LANG_ORDER = ["eng", "deu", "fra", "ita", "spa", "lat", "grc"]
+LANG_ORDER = ["eng", "deu", "fra", "ita", "spa", "lat", "rus", "grc"]
 
 
 # ---------------------------------------------------------------- 表示言語
@@ -56,6 +56,7 @@ LANG_NAME = {
     "eng": ("英語", "English"), "deu": ("ドイツ語", "German"),
     "fra": ("フランス語", "French"), "ita": ("イタリア語", "Italian"),
     "spa": ("スペイン語", "Spanish"), "lat": ("ラテン語", "Latin"),
+    "rus": ("ロシア語", "Russian"),
     "grc": ("古典ギリシャ語", "Ancient Greek"),
 }
 
@@ -389,11 +390,13 @@ STOPWORDS = {
     # フランス語・イタリア語と重なる語（et, est, non, per など）は除く
     "lat": set("cum quod ut sed quae esse quam enim autem sunt atque sive vel nec neque "
                "etiam quoque itaque ergo igitur idem eius eorum hoc haec quidem tamen".split()),
+    "rus": set("и в не на что с по как это из но он она они его к для от же было был так все "
+               "или быть уже только также этого".split()),
 }
 
 
 def word_counts(text):
-    words = re.findall(r"[a-zà-öø-ÿß]+", text.lower())
+    words = re.findall(r"[a-zà-öø-ÿßа-яё]+", text.lower())
     return {lang: sum(1 for w in words if w in sw) for lang, sw in STOPWORDS.items()}
 
 

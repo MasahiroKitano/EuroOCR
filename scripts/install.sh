@@ -11,7 +11,7 @@
 set -u
 SRC_DIR="${1:-$(cd "$(dirname "$0")" && pwd)}"
 DEST="$HOME/EuroOCR"
-LANGS="eng deu fra ita spa lat grc osd"
+LANGS="eng deu fra ita spa lat rus grc osd"
 FAST_EXTRA="jpn"   # 日本語の本を見分けるための試し読み用 / to detect Japanese books
 BEST_URL="https://github.com/tesseract-ocr/tessdata_best/raw/main"
 FAST_URL="https://github.com/tesseract-ocr/tessdata_fast/raw/main"

@@ -5,7 +5,7 @@
 EuroOCR ① 1冊ずつOCR / one book at a time
 
   見開きの分割 → ノイズ除去 → 傾き補正 → 言語判定（必要なら確認）→ OCR
-  英・独・仏・伊・西・ラテン・古典ギリシャ語に対応。
+  英・独・仏・伊・西・ラテン・ロシア・古典ギリシャ語に対応。
   保存先: 元のファイルと同じフォルダに「元の名前_OCR.pdf」（元のファイルは書き換えない）
 
 使い方 / usage:
@@ -38,7 +38,8 @@ import spreads as sp        # noqa: E402
 import pikepdf              # noqa: E402
 
 LOG_PATH = c.LOG_DIR / "EuroOCR_log.txt"
-ALL_LANGS = "+".join(c.LANG_ORDER)
+# 言語判定の試し読みにはロシア語を入れない（キリル文字は別に調べる。入れると遅くなり、他の言語の読みも乱れるため）
+ALL_LANGS = "+".join(l for l in c.LANG_ORDER if l != "rus")
 SPREAD_SHARE = 0.5                               # 横長のページがこの割合以上なら見開きの本
 SAMPLE_FRACTIONS = (0.2, 0.35, 0.5, 0.65, 0.8)   # 試し読みするページの位置
 DESPECKLE_AREA = 6                               # これより小さい黒い点を消す（ピクセル）
@@ -81,7 +82,22 @@ def detect_languages(path, npages, cat, always_greek=False):
                                  for l in c.LANG_ORDER) else None
     sample = c.ocr_sample(path, npages, ALL_LANGS, fractions, data_dir=data_dir)
     counts = c.word_counts(text_layer + "\n" + sample)
+    # ロシア語：元の文字の層にキリル文字が多いか、試し読みで本文がほとんど読めなかったときだけ、ロシア語で試し読みする
+    cyr = len(re.findall(r"[А-Яа-яЁё]", text_layer))
+    rus_sample = None
+    if cyr >= 200 or max(counts.values()) < 15:
+        rus_sample = c.ocr_sample(path, npages, "rus+grc", fractions, data_dir=data_dir)
+        rus = c.word_counts(rus_sample)
+        counts["rus"] = max(counts.get("rus", 0), rus.get("rus", 0))
     greek, _ = c.greek_letters(sample)   # 古い文字層のギリシャ語は化けているので数えない
+    russian = rus_sample is not None and counts["rus"] >= 15 and counts["rus"] >= 2 * max(
+        v for k, v in counts.items() if k != "rus")
+    if russian:
+        # ロシア語の本では、ロシア語なしの試し読みがキリル文字（П, Т, о など）をギリシャ文字と読むので、
+        # ロシア語＋ギリシャ語で読んだ試し読みのギリシャ文字を数え直す。それでも少しなら、キリル文字の読み違いとみなす
+        greek, _ = c.greek_letters(rus_sample)
+        if greek < 20:
+            greek = 0
     langs, sure, reasons = c.judge(counts, greek)
     if always_greek:
         # ギリシャ語は指定で必ず加えるので、ギリシャ文字の多い少ないでは迷わない
@@ -90,7 +106,7 @@ def detect_languages(path, npages, cat, always_greek=False):
             langs = [l for l in c.LANG_ORDER if l in langs + ["grc"]]
         sure = not reasons
     short = {"eng": ("英", "en"), "deu": ("独", "de"), "fra": ("仏", "fr"), "ita": ("伊", "it"),
-             "spa": ("西", "es"), "lat": ("羅", "la")}
+             "spa": ("西", "es"), "lat": ("羅", "la"), "rus": ("露", "ru")}
     detail = (T("よく出る単語 ", "common words ")
               + " ".join(f"{T(*short[l])}{counts.get(l, 0)}" for l in short)
               + T(f" ／ ギリシャ文字 {greek}字", f" / Greek letters {greek}"))
